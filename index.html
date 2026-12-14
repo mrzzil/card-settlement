@@ -73,6 +73,30 @@ tfoot td{background:var(--head);font-weight:700}
 .box.wide{max-width:720px}
 .bd textarea{min-height:120px}
 .abar[hidden],.badge[hidden]{display:none}
+.row.c4{grid-template-columns:104px minmax(0,1fr) 104px minmax(0,1fr) 104px minmax(0,1fr) 104px minmax(0,1fr)}
+.row.c4 .l{white-space:nowrap;padding:3px 6px;font-size:12px}
+.row.c4 .v select{flex:none;width:auto;min-width:110px}.v:has(.tagh){flex-wrap:wrap}.v .tagh{flex:1 1 100%;line-height:1.3}
+.v>.btn{flex:none}
+#ov.on~#docbtn{bottom:64px}
+.rng{display:flex;align-items:center;gap:4px;width:100%}
+.rng input[type=date],.rng input[type=time]{flex:1 1 110px}.rng input[type=text]{flex:1 1 0}
+.rng .hm{width:50px;flex:none;text-align:right}.rng span{flex:none}
+.v.off{background:var(--lock)}
+.gx{margin-top:6px;padding-top:6px;border-top:1px dashed #b9dad6}.gx b{margin-right:6px}.gx a{color:#14766f}
+.warn{color:var(--req);font-weight:700}
+.bar .msg{color:var(--mut);font-size:11.5px;margin-right:auto}
+#docbtn{position:fixed;right:16px;bottom:16px;z-index:35;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border:0;border-radius:20px;background:#1f7a72;color:#fff;font-weight:700;box-shadow:0 4px 14px rgb(0 0 0/.25);cursor:pointer}
+#docbtn:hover{background:#18655e}
+#docbtn svg{width:18px;height:18px}
+#docs{position:fixed;top:0;right:0;bottom:0;width:min(640px,100vw);z-index:36;background:#fff;border-left:1px solid #555;box-shadow:-6px 0 24px rgb(0 0 0/.25);display:none;flex-direction:column}
+#docs.on{display:flex}
+#docs .dh{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#3d434b;color:#fff;padding:5px 6px}
+#docs .dh .t{background:transparent;border:1px solid rgb(255 255 255/.45);color:#fff;height:26px;padding:0 10px;cursor:pointer;font-size:12px}
+#docs .dh .t.on{background:#fff;color:#222;font-weight:700}
+#docs .dh a{color:#fff;margin-left:auto;font-size:12px;padding:0 6px}
+#docs iframe{flex:1;border:0;width:100%;background:#eee}
+body.docs-on #docbtn{display:none}
+@media(min-width:1500px){body.docs-on .wrap{margin-right:640px}body.docs-on #ov{right:640px}}
 .tadm{margin-left:auto;color:#fff;opacity:.85;font-size:12px;white-space:nowrap;text-decoration:none;border:1px solid rgb(255 255 255/.45);border-radius:2px;padding:2px 8px}
 .tadm:hover{opacity:1;background:rgb(255 255 255/.12)}
 /* popup */
@@ -139,6 +163,8 @@ tfoot td{background:var(--head);font-weight:700}
  input,select,textarea{font-size:16px;height:34px}textarea{height:auto}
  .btn{height:36px;font-size:14px}
  .row{grid-template-columns:96px minmax(0,1fr)}
+ .row.c4{grid-template-columns:96px minmax(0,1fr)}
+ .rng{flex-wrap:wrap}
  .row>.v{grid-column:auto!important}
  .row>.l{border-left:0}
  .row>.l,.row>.v{border-bottom:1px solid var(--line2)}
@@ -160,6 +186,7 @@ tfoot td{background:var(--head);font-weight:700}
  <symbol id="i-save" viewBox="0 0 16 16"><path d="M3 3h8l2 2v8H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 3v3h5V3M5 13V9h6v4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
  <symbol id="i-ok" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
  <symbol id="i-back" viewBox="0 0 16 16"><path d="M5 5h5a3 3 0 0 1 0 6H6M7 2.5L4.5 5 7 7.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="i-book" viewBox="0 0 16 16"><path d="M2.5 3.5c2-1 4-1 5.5.5v9c-1.5-1.5-3.5-1.5-5.5-.5zM13.5 3.5c-2-1-4-1-5.5.5v9c1.5-1.5 3.5-1.5 5.5-.5z" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
  <symbol id="i-clip" viewBox="0 0 16 16"><path d="M10.5 5L6 9.5a1.4 1.4 0 0 0 2 2L13 6.5a3 3 0 0 0-4.2-4.2L3.5 7.6a4.3 4.3 0 0 0 6 6L13 10" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 </svg>
 
@@ -202,6 +229,8 @@ tfoot td{background:var(--head);font-weight:700}
 <div id="gate"><div class="box"><div class="bd"><b>접속코드</b>
 관리자에게 받은 접속코드를 입력하세요.
 <input id="gcode" type="password" autocomplete="off" style="margin-top:8px"></div><div class="bt"><button class="btn" data-act="gateAdmin">관리자 로그인</button><button class="btn" data-act="gate"><svg class="ic"><use href="#i-ok"/></svg>확인</button></div></div></div>
+<button id="docbtn" data-act="docs" title="카드사용등록 매뉴얼과 연구개발비 사용기준(이지가이드북)을 옆에 띄워 봅니다"><svg aria-hidden="true"><use href="#i-book"/></svg>매뉴얼·가이드북</button>
+<aside id="docs" aria-label="참고 문서"><div class="dh" id="dtabs"></div><iframe id="dfr" title="참고 문서"></iframe></aside>
 <div id="busy"><div id="busymsg">처리 중…</div></div>
 <div id="toast" role="status"></div>
 
@@ -219,37 +248,128 @@ const store={get:k=>{try{return localStorage.getItem(k)||''}catch{return''}},set
 
 const STATUS=['작성요청','작성중','제출','보완요청','등록완료'];
 const LOCKED=['제출','등록완료'];
-const CATS={'회의비':'meeting','식대(야간,주말)':'meal','학회등록비':'conf','교육훈련비':'conf','국내여비':'trip','국외여비':'trip','사무용품비':'goods','재료비':'goods','물품(기기및재료비등)':'goods','연구시설장비비':'goods','논문게재료/심사비':'paper','기타(공공요금,수수료 등)':'etc'};
+/* ===== 내역구분 & 상세내역 정의 =====
+   선택지(출장목적·참석목적 등)는 아래 목록만 고치면 화면·검사·요약에 모두 반영됩니다. */
+const CATS={'회의비':'meeting','식대(야간,주말)':'meal','학회등록비':'conf','교육훈련비':'edu','국내여비':'trip','국외여비':'trip','사무용품비':'goods','재료비':'goods','소프트웨어 활용비':'goods','해당 연구에 필요한 기기':'goods','물품(기기및재료비등)':'goods','연구시설장비비':'goods','논문게재료/심사비':'paper','기타(공공요금,수수료 등)':'etc'};
+const TRIP_PURPOSE=['학회(세미나)단순참석','학회(세미나)발표참석','일반출장','교육참석'];
+const CONF_PURPOSE=['학회(세미나)단순참석','학회(세미나)발표참석','일반출장','교육참석'];
+/* 기부채납 대상 화면(G2B 입력칸)이 기본으로 열리는 내역구분 */
+const EQUIP=['해당 연구에 필요한 기기','연구시설장비비'];
 const BUDGETS=['연구활동비','연구재료비','연구시설·장비비','연구수당','위탁연구개발비'];
-const PEOPLE=[['name','성명',0,1],['org','소속'],['pos','직급/과정']];
-/* field: [label,type,placeholder,required,options] */
+const PEOPLE=[['name','성명',0,1],['org','소속',0,1],['pos','직급/과정',0,1]];
+const isAcad=d=>/^학회/.test(d.purpose||'');
+const isPres=d=>/발표/.test(d.purpose||'');
+const nights=d=>{const a=Date.parse(d.tFrom),b=Date.parse(d.tTo);if(!a||!b||b<a)return'';const n=Math.round((b-a)/864e5);return`${n}박 ${n+1}일`};
+/* field: {l:label, t:type, ph, req(bool|fn), opts, show(fn), dis(fn), re(다시 그림), keys(범위형), v(계산형)} */
 const KINDS={
- meeting:{t:'회의비',f:{preCode:['사전결재정보','text','국가R&D 과제만 해당 (코드)'],mDate:['회의일자','date',0,1],mStart:['시작 시각','time',0,1],mEnd:['종료 시각','time',0,1],mPlace:['회의장소','text','명칭입력',1],mPurpose:['회의목적','text','명칭입력',1],mContent:['회의내용','area',0,1]},
-  lay:[['preCode'],['mDate','mStart','mEnd'],['mPlace','mPurpose'],['mContent']],
-  rows:{t:'참여자정보',cols:[['type','참석자구분',0,0,['참여연구자','본교참여자','타기관 연구자']],['name','참석자명',0,1],['org','소속',0,1],['pos','직급/과정',0,1],['role','참여역할']]},
-  guide:['내역구분 ‘회의비’와 과제에 맞는 연구비목을 선택합니다. (RCMS 과제는 RCMS비목도 선택)','23시 이후 사용 또는 연구비 초과 사용 등으로 반납할 금액이 있으면 ‘반납예정’에 체크하고 반납예정금액을 적습니다.','국가연구개발(R&D) 과제는 사전결재 코드를 적습니다. 그 외 과제는 비워 둡니다.','회의일시·장소·목적·내용을 적습니다.','[행추가]로 참석자를 모두 적습니다. 과제 참여연구자 / 과제에 참여하지 않는 본교 연구자 / 타기관 연구자를 구분해 주세요.','증빙첨부에 영수증과 회의록 등을 올리고 [완료(제출)]을 누릅니다.']},
- meal:{t:'식대',f:{wDate:['근무일자','date',0,1],wStart:['근무 시작','time'],wEnd:['근무 종료','time'],wPlace:['근무장소','text','명칭입력',1]},
-  lay:[['wDate','wStart','wEnd'],['wPlace']],
-  rows:{t:'초과근무자',cols:[['name','성명',0,1],['org','소속'],['hours','초과근무시간',0,1],['work','근무내역',0,1]]},
-  guide:['내역구분 ‘식대(야간,주말)’와 연구비목을 선택합니다.','23시 이후 사용 등으로 반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','근무일시와 근무장소를 적습니다.','[행추가]로 초과근무자를 추가하고 초과근무시간과 근무내역을 적습니다.','증빙첨부에 영수증 등을 올리고 [완료(제출)]을 누릅니다.']},
- conf:{t:'학회등록비(교육훈련비)',f:{cName:['학회(교육)명','text',0,1],cHost:['주최기관','text'],cFrom:['시작일','date',0,1],cTo:['종료일','date'],cPlace:['장소','text'],cContent:['내용','area']},
-  lay:[['cName','cHost'],['cFrom','cTo','cPlace'],['cContent']],
-  rows:{t:'참가자',cols:PEOPLE},
-  guide:['내역구분 ‘학회등록비’ 또는 ‘교육훈련비’와 연구비목을 선택합니다.','반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','학회 또는 교육 상세내역을 적습니다.','[행추가]로 학회(교육) 참가자를 추가합니다.','같은 학회(교육)에 결제 건이 더 있으면 적요에 함께 적어 주세요.','증빙첨부에 영수증·등록확인서 등을 올리고 [완료(제출)]을 누릅니다.']},
- trip:{t:'여비',f:{tDest:['출장지','text','국외는 국가/도시',1],tTrans:['교통수단','text'],tFrom:['출장 시작일','date',0,1],tTo:['출장 종료일','date',0,1],tPurpose:['출장목적','text',0,1],tContent:['출장내용','area']},
-  lay:[['tDest','tTrans'],['tFrom','tTo'],['tPurpose'],['tContent']],
-  rows:{t:'출장자',cols:PEOPLE},
-  guide:['내역구분 ‘국내여비’ 또는 ‘국외여비’와 연구비목을 선택합니다.','반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','출장내역을 적습니다. (빨간 표시 = 필수입력)','[행추가]로 출장자를 추가합니다.','같은 출장에 결제 건이 더 있으면 적요에 함께 적어 주세요.','증빙첨부에 영수증 등을 올리고 [완료(제출)]을 누릅니다.']},
+ meeting:{t:'회의비',f:{
+   preCode:{l:'사전결재정보',ph:'국가R&D 과제만 해당 (사전결재 코드)'},
+   mDate:{l:'회의일자',t:'date',req:1},mTime:{l:'회의시간',t:'range',tt:'time',keys:['mStart','mEnd'],req:1},
+   mPlace:{l:'회의장소',ph:'명칭입력',req:1},mPurpose:{l:'회의목적',ph:'명칭입력',req:1},mContent:{l:'회의내용',t:'area',req:1}},
+  lay:[['preCode'],['mDate','mTime'],['mPlace','mPurpose'],['mContent']],
+  rows:{t:'참여자정보',add:'행추가',cols:[['type','참석자구분',0,0,['참여연구자','본교참여자','타기관 연구자']],['name','참석자명',0,1],['org','소속',0,1],['pos','직급/과정',0,1],['role','참여역할']]},
+  guide:['내역구분 ‘회의비’와 과제에 맞는 연구비목을 선택합니다. (RCMS 과제는 RCMS비목도 선택)','23시 이후 사용 또는 연구비 초과 사용 등으로 반납할 금액이 있으면 ‘반납예정’에 체크하고 반납예정금액을 적습니다.','국가연구개발(R&D) 과제는 사전결재 정보를 적습니다. 그 외 과제는 비워 둡니다.','회의일시·장소·목적·내용을 적습니다.','[행추가]로 참석자를 모두 적습니다. 과제 참여연구자 / 과제에 참여하지 않는 본교 연구자 / 타기관 연구자를 구분해 주세요.','증빙첨부에 영수증과 회의록 등을 올리고 [완료(제출)]을 누릅니다.']},
+ meal:{t:'식대',f:{
+   wDate:{l:'근무일자',t:'date',req:1},wTime:{l:'근무시간',t:'range',tt:'time',keys:['wStart','wEnd']},wPlace:{l:'근무장소',ph:'명칭입력',req:1}},
+  lay:[['wDate','wTime'],['wPlace']],
+  rows:{t:'초과근무자',add:'근무자 추가',cols:[['name','성명',0,1],['org','소속'],['hours','초과근무시간',0,1],['work','근무내역',0,1]]},
+  guide:['내역구분 ‘식대(야간,주말)’와 연구비목을 선택합니다.','23시 이후 사용 등으로 반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','근무일시와 근무장소를 적습니다.','[근무자 추가]로 초과근무자를 추가하고 초과근무시간과 근무내역을 적습니다.','증빙첨부에 영수증 등을 올리고 [완료(제출)]을 누릅니다.']},
+ conf:{t:'학회등록비',f:{
+   purpose:{l:'참석목적구분',t:'sel',opts:['',...CONF_PURPOSE],req:1,re:1},
+   eventName:{l:'학술행사명',ph:'명칭입력',req:1},
+   attend:{l:'학회참가기간',t:'dtr',keys:['aFrom','aFromH','aFromM','aTo','aToH','aToM'],req:1,span:2},
+   place:{l:'개최장소',ph:'명칭입력',req:1},
+   held:{l:'학회개최기간',t:'range',keys:['hFrom','hTo'],req:1,span:2},
+   country:{l:'개최국명',ph:'명칭입력',req:1},
+   host:{l:'주관단체명',ph:'명칭입력'},
+   topic:{l:'발표주제',ph:'명칭입력',req:isPres,dis:d=>!isPres(d)},
+   paper:{l:'논문(초록)명',ph:'명칭입력',req:isPres,dis:d=>!isPres(d)}},
+  lay:[['purpose','eventName'],['attend','place'],['held','country'],['host'],['topic'],['paper']],
+  rows:{t:'참가자정보',add:'과제참여자추가',cols:[['name','학회참가자명',0,1],['org','소속',0,1],['pos','직급/과정',0,1],['role','참여역할']]},
+  guide:d=>['내역구분 ‘학회등록비’와 연구비목을 선택합니다. (RCMS 과제는 RCMS비목도 선택)','반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','참석목적구분을 먼저 고릅니다. 발표참석이면 발표주제·논문(초록)명이 열리고 필수가 됩니다. 그 외에는 닫힙니다.','학술행사명, 학회참가기간(시·분까지), 개최장소, 학회개최기간, 개최국명을 적습니다. (빨간 표시 = 필수)','[과제참여자추가]로 학회 참가자를 추가합니다.','같은 학회에 결제 건이 더 있으면 적요에 함께 적어 주세요.','증빙첨부에 영수증과 학회등록영수증(등록자명 확인용) 등을 올리고 [완료(제출)]을 누릅니다.']},
+ edu:{t:'교육훈련비',f:{
+   eduName:{l:'교육(훈련)명',ph:'명칭입력',req:1},eduOrg:{l:'교육기관',ph:'명칭입력',req:1},
+   eduPeriod:{l:'교육기간',t:'range',keys:['eFrom','eTo'],req:1,span:2},place:{l:'교육장소',ph:'명칭입력'},
+   content:{l:'교육내용',t:'area'}},
+  lay:[['eduName','eduOrg'],['eduPeriod','place'],['content']],
+  rows:{t:'교육참가자',add:'과제참여자추가',cols:PEOPLE},
+  guide:['내역구분 ‘교육훈련비’와 연구비목을 선택합니다.','반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','교육훈련 상세 내역을 적습니다.','[과제참여자추가]로 교육 참가자를 추가합니다.','증빙첨부에 영수증과 교육 등록 확인 서류를 올리고 [완료(제출)]을 누릅니다.']},
+ trip:{t:'출장내역',f:{
+   tDest:{l:'출장지',ph:'명칭입력',req:1},
+   tPeriod:{l:'출장기간',t:'range',keys:['tFrom','tTo'],req:1,span:2},tNights:{l:'숙박',t:'calc',v:nights},
+   purpose:{l:'출장목적',t:'sel',opts:['',...TRIP_PURPOSE],req:1,re:1,span:2},purposeText:{l:'목적 상세',ph:'명칭입력',req:1},
+   confName:{l:'학술대회명',ph:'명칭입력',req:1,show:isAcad},
+   confOrg:{l:'학회기관명',ph:'명칭입력',req:1,show:isAcad},
+   confPeriod:{l:'학회기간',t:'range',keys:['cFrom','cTo'],req:1,show:isAcad},
+   paper:{l:'논문(초록)명',ph:'명칭입력',req:isPres,show:isAcad,dis:d=>!isPres(d)},
+   usage:{l:'사용용도',ph:'철도운임비, 버스운임비, 항공운임비, 선박운임비, 숙박비, 국외준비금 등',req:1},
+   place:{l:'개최장소',ph:'명칭입력',req:1,show:isAcad},country:{l:'개최국명',ph:'명칭입력',req:1,show:isAcad},
+   topic:{l:'발표주제',ph:'명칭입력',req:isPres,show:isAcad,dis:d=>!isPres(d)}},
+  lay:[['tDest'],['tPeriod','tNights'],['purpose','purposeText'],['confName'],['confOrg'],['confPeriod'],['paper'],['usage'],['place','country'],['topic']],
+  rows:{t:'출장자',add:'참가자 추가',cols:PEOPLE},
+  guide:(d,cat)=>[`내역구분 ‘${cat}’와 연구비목을 선택합니다. (RCMS 과제는 RCMS비목도 선택)`,'반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','출장지와 출장기간을 적고 출장목적을 고릅니다. 학회(세미나) 단순참석·발표참석이면 학술대회명·학회기관명·학회기간·개최장소·개최국명 칸이 열리고, 발표참석이면 발표주제·논문(초록)명도 열립니다. 일반출장·교육참석이면 학회 칸은 닫힙니다.','목적 상세와 사용용도(철도·버스·항공·선박운임, 숙박비 등)를 적습니다. (빨간 표시 = 필수)','[참가자 추가]로 출장자를 추가합니다.','같은 출장에 결제 건이 더 있으면 적요에 함께 적어 주세요.','증빙첨부에 아래 제출 증빙을 올리고 [완료(제출)]을 누릅니다.']},
  goods:{t:'물품내역',f:{},lay:[],items:true,
-  guide:['내역구분과 연구비목을 선택하고 적요를 적습니다.','반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','[신규]를 누르고 아래 상세내역에 구분(비품/소모품 등)·품명·구입일자·수량·단가·검수일자·검수자를 적습니다. 물품이 여러 개면 [신규]를 반복합니다.','기부채납 대상: 단가 50만원 이상이고 1년 이상 쓸 수 있는 연구기자재·비품, 기한 없는 단일라이선스 소프트웨어. 소모품은 대상이 아닙니다.','검수자: 100만원 미만은 연구책임자도 가능, 그 이상은 연구책임자 외 1인입니다.','기부채납 대상이면 G2B물품번호·사용호실·물품태그유형(라벨: 책상·가구·소프트웨어 / 고리: 의자류 등 / 메탈: 모니터·컴퓨터·가전·실험기기 등)을 적습니다.','증빙첨부에 영수증·거래명세서 등을 올리고 [완료(제출)]을 누릅니다.']},
- paper:{t:'논문게재료/심사비',f:{pTitle:['논문명','text',0,1],pJournal:['학술지명','text',0,1],pPub:['학회/출판사명','text'],pDate:['게재(예정)일','date'],pAuthor:['교신저자명','text'],pType:['투고구분','text'],pCheck:['투고 체크리스트','chk','논문 투고 관련 체크리스트를 확인했습니다']},
+  guide:(d,cat)=>[`내역구분 ‘${cat}’와 연구비목을 선택하고 적요를 적습니다.`,'반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','[신규]를 누르고 아래 상세내역에 구분을 고른 뒤 기부채납대상을 선택합니다. 대상이면 G2B 물품 입력칸이, 비대상이면 비대상사유 입력칸이 열립니다.','기부채납 등재 대상: 단가 50만원 이상이고 1년 이상 사용 가능한 연구기자재·비품, 단일라이선스로 기한이 정해져 있지 않은 소프트웨어 등 비소모품. 소모품은 비대상입니다.','품명·구입일자·수량·단가·검수일자·검수자를 적습니다. 검수자: 100만원 미만은 연구책임자 가능, 그 이상이거나 기부채납 대상이면 연구책임자 외 1인입니다. 검수일자는 납품일자와 같아야 합니다.','물품이 여러 개면 [신규]를 반복하고, 비슷한 물품은 [재사용]으로 복사합니다.','증빙첨부에 아래 제출 증빙을 올리고 [완료(제출)]을 누릅니다.']},
+ paper:{t:'논문게재료/심사비',f:{
+   pTitle:{l:'논문명',ph:'명칭입력',req:1},pJournal:{l:'학술지명',ph:'명칭입력',req:1},pPub:{l:'학회/출판사명',ph:'명칭입력'},
+   pDate:{l:'게재(예정)일',t:'date'},pAuthor:{l:'교신저자명',ph:'명칭입력'},pType:{l:'투고구분',ph:'예: 신규투고, 수정투고'},
+   pCheck:{l:'체크리스트',t:'chk',ph:'논문 투고 관련 체크리스트를 확인했습니다',req:1}},
   lay:[['pTitle'],['pJournal','pPub'],['pDate','pAuthor','pType'],['pCheck']],
-  guide:['내역구분 ‘논문게재료/심사비’와 연구비목을 선택하고 적요를 적습니다.','반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','논문명, 학술지명, 논문게재(예정)일, 학회/출판사명, 교신저자명, 투고구분을 적습니다.','논문 투고 관련 체크리스트를 확인하고 체크합니다.','증빙첨부에 영수증·게재증명 등을 올리고 [완료(제출)]을 누릅니다.']},
+  guide:['내역구분 ‘논문게재료/심사비’와 연구비목을 선택하고 적요를 적습니다.','반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','논문명, 학술지명, 논문게재(예정)일, 학회/출판사명, 교신저자명, 투고구분을 적습니다.','논문 투고 관련 체크리스트를 확인하고 체크합니다.','증빙첨부에 영수증·게재 확인 자료 등을 올리고 [완료(제출)]을 누릅니다.']},
  etc:{t:'기타',f:{},lay:[],guide:['내역구분 ‘기타(공공요금, 수수료 등)’와 연구비목을 선택합니다.','적요에 사용 내용을 적습니다.','반납할 금액이 있으면 ‘반납예정’에 체크하고 금액을 적습니다.','증빙첨부에 영수증 등을 올리고 [완료(제출)]을 누릅니다.']}
 };
+/* 제출 증빙·유의사항 (연구개발비 사용 기준 이지가이드북 기준) */
+const EVID={
+ '회의비':['신용카드 매출전표','회의록(서명 불필요)','배달앱 이용 시 주문내역'],
+ '식대(야간,주말)':['신용카드 매출전표','야근일지','배달앱 이용 시 주문내역'],
+ '학회등록비':['신용카드 매출전표 또는 전자계산서','학회등록영수증(등록자명 확인용)','관련 확인 서류'],
+ '교육훈련비':['신용카드 매출전표','교육 등록·수료 확인 서류'],
+ '국내여비':['신용카드 매출전표(숙박비·운임)','자차 이용 시 톨게이트 왕복 영수증·대중교통요금 조회표','여비지급신청서','관련 증빙'],
+ '국외여비':['신용카드 매출전표(숙박비·운임)','출장계획서·출장결과보고서','학회 발표/게재 논문(해당 시)','학술행사 발표자료(해당 시)','출입국 확인 서류'],
+ goods:['전자세금계산서 또는 신용카드 매출전표','거래명세서','물품검사(수)조서','기부채납의뢰서(단가 50만원 이상)'],
+ '재료비':['전자세금계산서 또는 신용카드 매출전표','거래명세서 (100만원 이상이면 하단 검수자 서명)'],
+ '논문게재료/심사비':['신용카드 매출전표','논문 게재(심사) 확인 자료'],
+ etc:['신용카드 매출전표','관련 증빙']
+};
+const NOTE={
+ '회의비':'1인당 5만원 이내, 평일 23시 이전 결제. 국가R&D 과제는 참여연구자 외 1인 이상 참석 필수. 주류 포함 시 전액 불인정.',
+ '식대(야간,주말)':'1인당 3만원 이내, 평일 18:00~23:00 결제(주말은 점심·저녁). 과제 참여연구자만 가능.',
+ '국내여비':'공무원 여비 규정 적용. 학회 등에서 식사가 제공되면 식비 중복 청구 불가.',
+ '국외여비':'공무원 여비 규정 적용. 통합이지바로 과제는 발표 논문 업로드 필수.',
+ goods:'연구책임자 직접구매는 단가 300만원 미만. 사무기기 부품을 합쳐 1대가 되면 비소모품으로 봅니다.'
+};
+/* 물품 상세 (산단 시스템 물품내역 화면) */
 const GTYPES=['도서','세미나개최.학회연회비','시험분석료','인쇄.복사','연구환경유지비','비품','소모품','기자재','품질컨설팅비','기타'];
-const GF={gtype:['구분','radio',0,1,GTYPES],donate:['기부채납대상','sel',0,0,['비대상','대상']],reason:['비대상사유','text','명칭입력'],name:['품명','text','명칭입력',1],spec:['규격','text','명칭입력'],unit:['단위','text'],buyDate:['구입일자','date',0,1],qty:['수량','num',0,1],price:['단가','num',0,1],amt:['금액','calc'],inspDate:['검수일자','date',0,1],inspector:['검수자','text',0,1],g2b:['G2B물품번호','text','기부채납 대상만'],room:['사용호실','text','기부채납 대상만'],tag:['물품태그유형','sel',0,0,['','라벨태그','고리태그','메탈태그']]};
-const GLAY=[['gtype'],['donate','reason'],['name'],['spec','unit'],['buyDate','qty','price'],['amt','inspDate','inspector'],['g2b','room','tag']];
+const gAmt=x=>num(x.qty)*num(x.price);
+const GF={
+ gtype:{l:'구분',t:'radio',opts:GTYPES,req:1},
+ donate:{l:'기부채납대상',t:'sel',opts:['','대상','비대상'],req:1,re:1},
+ reason:{l:'비대상사유',ph:'예: 단가 50만원 미만, 소모품, 1년 미만 사용',req:x=>x.donate==='비대상'},
+ name:{l:'품명',ph:'명칭입력',req:1},
+ g2bName:{l:'품명',ph:'G2B 물품목록에 등록된 품명',req:1,span:2,after:'<a class="btn" href="https://www.g2b.go.kr" target="_blank" rel="noopener">G2B검색</a>'},
+ g2bCls:{l:'G2B분류번호',ph:'8자리'},g2bId:{l:'G2B식별번호',ph:'8자리'},
+ spec:{l:'규격',ph:'명칭입력'},unit:{l:'단위',ph:'개, EA 등'},
+ qty:{l:'수량',t:'num',req:1},price:{l:'단가',t:'num',req:1},amt:{l:'금액',t:'calc',v:x=>won(gAmt(x))},
+ fee:{l:'수수료',t:'num'},supply:{l:'공급가액',t:'calc',v:x=>won(gAmt(x)-num(x.vat))},vat:{l:'부가세',t:'num'},
+ room:{l:'사용호실',t:'pair',keys:['bldg','roomNo'],phs:['건물명','호실명'],req:1},
+ buyDate:{l:'구입(계약)일자',t:'date',req:1},dlvDate:{l:'납품일자',t:'date',req:1},
+ inspDate:{l:'검수일자',t:'date',req:1},inspector:{l:'검수자',ph:'성명',req:1},
+ gCls:{l:'물품구분',ph:'[선택]'},gDetail:{l:'물품상세구분',ph:'[선택]'},useCls:{l:'용도구분',ph:'[선택]'},
+ inOut:{l:'내외자구분',t:'sel',opts:['','내자','외자']},
+ dept:{l:'취득·사용부서',ph:'부서명'},mgr:{l:'물품관리담당자',ph:'성명'},ext:{l:'내선번호',ph:'명칭입력'},deptHead:{l:'부서책임자',ph:'성명'},
+ tag:{l:'물품태그유형',t:'sel',opts:['','라벨태그','고리태그','메탈태그'],req:1,
+  after:'<small class="msg tagh">라벨: 책상·가구·SW / 고리: 의자·마이크스탠드 등 / 메탈: 모니터·PC·가전·실험기기</small>'},
+ note:{l:'비고',ph:'명칭입력'},importNo:{l:'수입식별번호',ph:'명칭입력'}
+};
+const GLAY={
+ g2b:[['gtype'],['donate'],['g2bName','g2bCls','g2bId'],['spec','unit'],['qty','price','amt','fee'],['supply','vat','room'],['buyDate','dlvDate','inspDate','inspector'],['gCls','gDetail','useCls','inOut'],['dept','mgr','ext','deptHead'],['tag','note']],
+ non:[['gtype'],['donate'],['reason'],['name'],['spec','unit'],['buyDate|구입일자','qty','price','amt'],['supply','vat','fee|수수료(배송료)'],['inspDate','inspector'],['note','importNo']]
+};
+const gMode=(cat,x)=>x.donate==='대상'?'g2b':x.donate==='비대상'?'non':(EQUIP.includes(cat)?'g2b':'non');
+const DONATE_MSG={
+ '비대상':'<b>알림</b>\n[기부채납 비대상 조건]\n- 단가 50만원(부가세 포함) 미만이거나,\n- 1년 이상 사용 불가능한 연구기자재 및 비품\n\n아래 ‘비대상사유’를 적어 주세요.',
+ '대상':'<b>알림</b>\n[기부채납 등재 대상]\n- 단가 50만원 이상이고 1년 이상 사용 가능한 연구기자재 및 비품\n- 단일라이선스로 기한이 정해져 있지 않은 소프트웨어 등 비소모품\n\n· 품명: G2B 물품목록에 등록된 품명(분류·식별번호)으로 적습니다.\n· 사용호실: 물품을 둘 건물과 호실을 적습니다.\n· 검수자: 연구책임자 외 1인\n· 증빙에 기부채납의뢰서와 물품 사진을 함께 올려 주세요.'
+};
 const CARDK=['useDate','apprTime','payDate','apprNo','cardNo','merchant','bizNo','taxType','amount','projectNo','projectName','pi','assignee','adminNote'];
 const PASTE=[['useDate','카드사용일'],['apprTime','승인시간'],['payDate','카드결제일'],['merchant','가맹점명'],['bizNo','사업자번호'],['taxType','과세유형'],['amount','사용금액'],['apprNo','승인번호'],['cardNo','카드번호'],['assignee','담당자']];
 
@@ -346,9 +466,6 @@ function input(path,val,type,ph,opts,dis){
  return`<input type="${type==='date'||type==='time'?type:'text'}" data-f="${path}" value="${esc(val)}"${d}${p}${opts?` list="${opts}"`:''}>`;
 }
 /* one row of up to 3 label/value pairs; the last value stretches to fill */
-function row(pairs){
- return`<div class="row">${pairs.map((p,i)=>{const span=i===pairs.length-1?1+2*(3-pairs.length):1;return`<div class="l${p.req?' r':''}">${p.l}</div><div class="v${p.cls?' '+p.cls:''}" style="grid-column:span ${span}">${p.v}</div>`}).join('')}</div>`;
-}
 /* a card-info cell: plain grey text for users, an input for the admin */
 function cc(l,k,type='text',req,ph,list){
  const c=S.cur.card;
@@ -371,39 +488,101 @@ function secBasic(){
  ${row([{l:'반납예정',v:fi('refund','chk','반납할 금액이 있으면 체크')},{l:'반납예정금액',req:!!f.refund,v:input('form.refundAmt',f.refundAmt,'num',0,0,dis||!f.refund)}])}
  </div></div>`;
 }
-function guide(){
- const k=CATS[S.cur.form.category];
- const g=k?KINDS[k].guide:['내역구분을 먼저 선택하면 그에 맞는 상세내역 입력칸과 작성 방법이 나옵니다.','상세내역을 적고, 증빙첨부에 영수증 등 증빙서류를 올립니다.','[완료(제출)]을 누르면 관리자가 확인합니다.'];
- return`<div class="guide"><b>${k?esc(S.cur.form.category)+' 작성 방법':'작성 방법'}</b><ol>${g.map((x,i)=>`<li><span>${i+1}</span>${esc(x)}</li>`).join('')}</ol></div>`;
+const cond=(v,d)=>typeof v==='function'?!!v(d):!!v;
+const shown=(D,d)=>!D.show||D.show(d);
+/* label|override → [key,label] */
+const lk=s=>{const [k,l]=s.split('|');return[k,l]};
+/* one row of 3 (or 4) label/value pairs; a pair may span more; the last fills the rest */
+function row(pairs,units){
+ units=units||(pairs.length>3?4:3);
+ const used=pairs.slice(0,-1).reduce((a,p)=>a+(p.span||1),0);
+ return`<div class="row${units===4?' c4':''}">${pairs.map((p,i)=>{const s=i===pairs.length-1?Math.max(1,units-used):(p.span||1);return`<div class="l${p.req?' r':''}">${p.l}</div><div class="v${p.cls?' '+p.cls:''}" style="grid-column:span ${2*s-1}">${p.v}</div>`}).join('')}</div>`;
 }
-function fieldRow(keys,defs,base,obj,dis){
- return row(keys.map(k=>{const[l,t,ph,req,opts]=defs[k];
-  if(t==='calc')return{l,v:`<span id="gamt">${won(num(obj.qty)*num(obj.price))}</span>`,cls:'lk'};
-  return{l,req,v:input(base+k,obj?.[k]??(t==='sel'||t==='radio'?opts[0]:''),t,ph,opts,dis)}}));
+function fieldHtml(k,D,base,d,off){
+ const t=D.t||'text',val=d[k];
+ if(t==='calc')return`<span data-calc="${base}" data-k="${k}">${esc(D.v(d))}</span>`;
+ if(t==='range')return`<div class="rng">${input(base+D.keys[0],d[D.keys[0]]??'',D.tt||'date',0,0,off)}<span>~</span>${input(base+D.keys[1],d[D.keys[1]]??'',D.tt||'date',0,0,off)}</div>`;
+ if(t==='dtr'){const [a,ah,am,b,bh,bm]=D.keys,hm=(x,max,lab)=>`<input type="number" class="hm" min="0" max="${max}" inputmode="numeric" data-n data-f="${base+x}" value="${esc(d[x]??'')}" placeholder="00" aria-label="${lab}"${off?' disabled':''}>`;
+  return`<div class="rng">${input(base+a,d[a]??'','date',0,0,off)}${hm(ah,23,'시작 시')}<span>시</span>${hm(am,59,'시작 분')}<span>분</span><span>~</span>${input(base+b,d[b]??'','date',0,0,off)}${hm(bh,23,'종료 시')}<span>시</span>${hm(bm,59,'종료 분')}<span>분</span></div>`}
+ if(t==='pair')return`<div class="rng">${D.keys.map((x,i)=>input(base+x,d[x]??'','text',D.phs[i],0,off)).join('')}</div>`;
+ const v=val??(t==='sel'?D.opts[0]:'');
+ return input(base+k,v,t,D.ph,t==='sel'||t==='radio'?D.opts:D.list,off)+(D.after||'');
+}
+function renderLay(lay,F,base,d,dis){
+ return lay.map(r=>{
+  const pairs=r.map(lk).filter(([k])=>shown(F[k],d)).map(([k,l])=>{const D=F[k],off=dis||cond(D.dis,d);
+   return{l:esc(l||D.l),req:cond(D.req,d)&&!off,span:D.span,cls:D.t==='calc'?'lk':off?'off':'',v:fieldHtml(k,D,base,d,off)}});
+  const units=Math.max(r.length>3?4:3,r.map(lk).reduce((a,[k],i)=>a+(i<r.length-1?(F[k].span||1):1),0));
+  return pairs.length?row(pairs,units):'';
+ }).join('');
+}
+function fieldVals(k,D,d){
+ const t=D.t||'text';
+ if(t==='calc')return D.v(d);
+ if(t==='range')return d[D.keys[0]]||d[D.keys[1]]?`${d[D.keys[0]]||''} ~ ${d[D.keys[1]]||''}`:'';
+ if(t==='dtr'){const [a,ah,am,b,bh,bm]=D.keys,p=x=>String(d[x]??'').padStart(2,'0');return d[a]||d[b]?`${d[a]||''} ${p(ah)}:${p(am)} ~ ${d[b]||''} ${p(bh)}:${p(bm)}`:''}
+ if(t==='pair')return D.keys.map(x=>d[x]||'').filter(Boolean).join(' ');
+ if(t==='chk')return d[k]?'확인함':'';
+ if(t==='num')return d[k]===''||d[k]==null?'':won(d[k]);
+ return d[k]??'';
+}
+function layMissing(lay,F,d,pre){
+ const m=[];
+ lay.forEach(r=>r.map(lk).forEach(([k,l])=>{const D=F[k];if(!shown(D,d)||cond(D.dis,d)||!cond(D.req,d)||D.t==='calc')return;
+  const keys=D.t==='range'?D.keys:D.t==='dtr'?[D.keys[0],D.keys[3]]:D.t==='pair'?D.keys:[k];
+  if(keys.some(x=>d[x]===''||d[x]==null||d[x]===false))m.push(pre+(l||D.l))}));
+ return m;
+}
+function laySummary(lay,F,d){
+ const L=[];
+ lay.forEach(r=>r.map(lk).forEach(([k,l])=>{const D=F[k];if(!shown(D,d)||cond(D.dis,d))return;const v=fieldVals(k,D,d);if(v!==''&&v!=null)L.push(`${l||D.l}: ${v}`)}));
+ return L;
+}
+const catOf=()=>S.cur.form.category;
+const itemLay=x=>GLAY[gMode(catOf(),x)];
+function guide(){
+ const cat=catOf(),k=CATS[cat];
+ let g=k?KINDS[k].guide:['내역구분을 먼저 선택하면 그에 맞는 상세내역 입력칸과 작성 방법이 나옵니다.','상세내역을 적고, 증빙첨부에 영수증 등 증빙서류를 올립니다.','[완료(제출)]을 누르면 관리자가 확인합니다.'];
+ if(typeof g==='function')g=g(S.cur.form.detail||{},cat);
+ const ev=k&&(EVID[cat]||EVID[k]),nt=k&&(NOTE[cat]||NOTE[k]);
+ return`<div class="guide"><b>${k?esc(cat)+' 작성 방법':'작성 방법'}</b><ol>${g.map((x,i)=>`<li><span>${i+1}</span>${esc(x)}</li>`).join('')}</ol>${ev?`<div class="gx"><b>제출 증빙</b> ${ev.map(esc).join(' · ')}</div>`:''}${nt?`<div class="gx"><b>유의</b> ${esc(nt)}</div>`:''}<div class="gx"><a href="#" data-act="docs">매뉴얼·이지가이드북 보기</a></div></div>`;
+}
+function itemsGrid(){
+ const list=S.cur.form.items||[],T={s:0,v:0,a:0,f:0,t:0};
+ const tr=list.map((x,i)=>{const a=gAmt(x),v=num(x.vat),f=num(x.fee);T.s+=a-v;T.v+=v;T.a+=a;T.f+=f;T.t+=a+f;
+  return`<tr data-sel="${i}" class="${i===S.cur.sel?'on':''}"><td>${i+1}</td><td>${esc(x.gtype)}</td><td class="t">${esc(x.donate==='대상'?x.g2bName:x.name)}</td><td>${esc(x.spec)}</td><td>${esc(x.unit)}</td><td class="n">${won(x.qty)}</td><td class="n">${won(x.price)}</td><td class="n">${won(a-v)}</td><td class="n">${won(v)}</td><td class="n">${won(a)}</td><td class="n">${won(f)}</td><td class="n">${won(a+f)}</td></tr>`}).join('');
+ const diff=list.length?T.t-num(S.cur.card.amount):0;
+ return`<table id="items"><thead><tr><th>NO</th><th>품목구분명</th><th>품명</th><th>규격</th><th>단위</th><th>수량</th><th>단가</th><th>공급가액</th><th>세액</th><th>금액</th><th>수수료</th><th>합계</th></tr></thead><tbody>
+ ${tr||`<tr><td colspan="12" class="empty" style="padding:14px">[신규]를 눌러 구입 물품을 추가하세요.</td></tr>`}
+ </tbody><tfoot><tr><td colspan="7">합계${diff?` <span class="warn">(카드 사용금액과 ${won(Math.abs(diff))}원 ${diff>0?'초과':'부족'})</span>`:''}</td><td class="n">${won(T.s)}</td><td class="n">${won(T.v)}</td><td class="n">${won(T.a)}</td><td class="n">${won(T.f)}</td><td class="n">${won(T.t)}</td></tr></tfoot></table>`;
 }
 function secDetail(){
- const k=CATS[S.cur.form.category];if(!k||k==='etc')return'';
- const K=KINDS[k],f=S.cur.form,dis=!canEdit();
+ const cat=catOf(),k=CATS[cat];if(!k||k==='etc')return'';
+ const K=KINDS[k],f=S.cur.form,dis=!canEdit(),d=f.detail||(f.detail={});
  let h='';
- if(K.lay.length)h+=`<div class="sub">${K.lay.map(r=>fieldRow(r,K.f,'form.detail.',f.detail||{},dis)).join('')}</div>`;
+ if(K.lay.length)h+=`<div class="sub">${renderLay(K.lay,K.f,'form.detail.',d,dis)}</div>`;
  if(K.rows){
   const cols=K.rows.cols,list=f.people||[];
-  h+=`<div class="sub"><div class="bar"><b>${K.rows.t}</b>${dis?'':`<button class="btn" data-act="addRow">${icon('plus','g')}행추가</button><button class="btn" data-act="delRow">${icon('del','k')}행삭제</button>`}</div>
+  h+=`<div class="sub"><div class="bar"><b>${K.rows.t}</b>${dis?'':`<button class="btn" data-act="addRow">${icon('plus','g')}${esc(K.rows.add||'행추가')}</button><button class="btn" data-act="delRow">${icon('del','k')}행삭제</button>`}</div>
   <div class="scroll"><table><thead><tr><th>NO</th><th><input type="checkbox" data-act="chkAll" aria-label="전체 선택"${dis?' disabled':''}></th>${cols.map(c=>`<th class="${c[3]?'r':''}">${c[1]}</th>`).join('')}</tr></thead><tbody>
-  ${list.length?list.map((p,i)=>`<tr><td>${i+1}</td><td><input type="checkbox" class="rchk" data-i="${i}" aria-label="${i+1}행 선택"${dis?' disabled':''}></td>${cols.map(([ck,,ph,,o])=>`<td>${input(`form.people.${i}.${ck}`,p[ck]??(o?o[0]:''),o?'sel':'text',ph,o,dis)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length+2}" class="empty" style="padding:14px">[행추가]를 눌러 ${K.rows.t}를 입력하세요.</td></tr>`}
+  ${list.length?list.map((p,i)=>`<tr><td>${i+1}</td><td><input type="checkbox" class="rchk" data-i="${i}" aria-label="${i+1}행 선택"${dis?' disabled':''}></td>${cols.map(([ck,,ph,,o])=>`<td>${input(`form.people.${i}.${ck}`,p[ck]??(o?o[0]:''),o?'sel':'text',ph,o,dis)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length+2}" class="empty" style="padding:14px">[${esc(K.rows.add||'행추가')}]를 눌러 ${K.rows.t}를 입력하세요.</td></tr>`}
   </tbody></table></div></div>`;
  }
  if(K.items){
-  const list=f.items||[];S.cur.sel=Math.max(0,Math.min(S.cur.sel,list.length-1));
-  const tot=list.reduce((a,x)=>a+num(x.qty)*num(x.price),0);
-  h+=`<div class="sub"><div class="bar"><b>구입물품목록</b>${dis?'':`<button class="btn" data-act="addItem">${icon('plus','g')}신규</button><button class="btn" data-act="delItem"${list.length?'':' disabled'}>${icon('del','k')}행삭제</button>`}</div>
-  <div class="scroll"><table id="items"><thead><tr><th>NO</th><th>품목구분명</th><th>품명</th><th>규격</th><th>단위</th><th>수량</th><th>단가</th><th>금액</th></tr></thead><tbody>
-  ${list.length?list.map((x,i)=>`<tr data-sel="${i}" class="${i===S.cur.sel?'on':''}"><td>${i+1}</td><td>${esc(x.gtype)}</td><td class="t">${esc(x.name)}</td><td>${esc(x.spec)}</td><td>${esc(x.unit)}</td><td class="n">${won(x.qty)}</td><td class="n">${won(x.price)}</td><td class="n">${won(num(x.qty)*num(x.price))}</td></tr>`).join(''):`<tr><td colspan="8" class="empty" style="padding:14px">[신규]를 눌러 구입 물품을 추가하세요.</td></tr>`}
-  </tbody><tfoot><tr><td colspan="7">합계</td><td class="n" id="gtot">${won(tot)}</td></tr></tfoot></table></div>
-  ${list.length?`<div class="bar" style="border-top:1px solid var(--line2)"><b>물품 ${S.cur.sel+1} 상세내역</b></div>${GLAY.map(r=>fieldRow(r,GF,`form.items.${S.cur.sel}.`,list[S.cur.sel],dis)).join('')}`:''}
+  const list=f.items||[];S.cur.sel=Math.max(0,Math.min(S.cur.sel,list.length-1));const x=list[S.cur.sel];
+  h+=`<div class="sub"><div class="bar"><b>구입물품목록</b>${dis?'':`<button class="btn" data-act="addItem">${icon('plus','g')}신규</button><button class="btn" data-act="delItem"${list.length?'':' disabled'}>${icon('del','k')}삭제</button><button class="btn" data-act="reuseItem"${list.length?'':' disabled'}>${icon('save','t')}재사용</button>`}</div>
+  <div class="scroll" id="igrid">${itemsGrid()}</div>
+  ${x?`<div class="bar" style="border-top:1px solid var(--line2)"><b>물품 ${S.cur.sel+1} 상세내역</b><span class="msg">${gMode(cat,x)==='g2b'?'기부채납 대상 입력칸':'기부채납 비대상 입력칸'}</span></div>${renderLay(itemLay(x),GF,`form.items.${S.cur.sel}.`,x,dis)}`:''}
   </div>`;
  }
- return`<div class="sec" id="secdet"><div class="h">상세내역<small>${esc(K.t)}</small></div><div>${h}</div></div>`;
+ return`<div class="sec" id="secdet"><div class="h">상세내역<small>${esc(cat==='학회등록비'?'학회등록비':K.t)}</small></div><div>${h}</div></div>`;
+}
+function updCalc(){
+ document.querySelectorAll('#det [data-calc]').forEach(el=>{
+  const base=el.dataset.calc,k=el.dataset.k,m=base.match(/^form\.items\.(\d+)\.$/);
+  const d=m?S.cur.form.items[m[1]]:S.cur.form.detail,F=m?GF:KINDS[CATS[catOf()]].f;
+  if(d&&F[k])el.textContent=F[k].v(d);
+ });
 }
 function secFiles(){
  if(S.cur.isNew)return`<div class="sec" id="secfile"><div class="h">증빙첨부</div><div class="files"><span style="color:var(--mut)">[저장]으로 건을 먼저 등록한 뒤 증빙을 올릴 수 있습니다.</span></div></div>`;
@@ -469,9 +648,9 @@ function missing(){
  if(!f.category)m.push('내역구분');if(!f.budget)m.push('연구비목');if(!f.summary)m.push('적요');
  if(f.refund&&!num(f.refundAmt))m.push('반납예정금액');
  if(k){const K=KINDS[k];
-  for(const key in K.f)if(K.f[key][3]&&!f.detail?.[key])m.push(K.f[key][0]);
+  m.push(...layMissing(K.lay,K.f,f.detail||{},''));
   if(K.rows){const rs=(f.people||[]).filter(p=>p.name);if(!rs.length)m.push(K.rows.t+' 1명 이상');(f.people||[]).forEach((p,i)=>{const x=K.rows.cols.filter(c=>c[3]&&!p[c[0]]).map(c=>c[1]);if(x.length&&Object.values(p).some(Boolean))m.push(`${K.rows.t} ${i+1}행: ${x.join(', ')}`)})}
-  if(K.items){const its=f.items||[];if(!its.length)m.push('구입물품 1건 이상');its.forEach((it,i)=>{const x=Object.keys(GF).filter(c=>GF[c][3]&&!it[c]).map(c=>GF[c][0]);if(x.length)m.push(`물품 ${i+1}: ${x.join(', ')}`)})}
+  if(K.items){const its=f.items||[];if(!its.length)m.push('구입물품 1건 이상');its.forEach((x,i)=>{const r=layMissing(GLAY[gMode(f.category,x)],GF,x,'');if(r.length)m.push(`물품 ${i+1}: ${r.join(', ')}`)})}
  }
  if(!(S.cur.item.files||[]).length)m.push('증빙첨부 1개 이상');
  return m;
@@ -481,10 +660,10 @@ function summary(form){
  L.push(`[기본정보] 내역구분: ${f.category||''} / 연구비목: ${f.budget||''}${f.rcms?' / RCMS비목: '+f.rcms:''} / 영수증구분: ${f.receipt||''}`);
  L.push(`적요: ${f.summary||''}${num(f.fee)?' / 수수료: '+won(f.fee):''}${f.refund?' / 반납예정금액: '+won(f.refundAmt)+'원':''}`);
  if(K){
-  const fs=Object.keys(K.f).filter(x=>f.detail?.[x]!=null&&f.detail[x]!=='');
-  if(fs.length){L.push(`[상세내역 - ${K.t}]`);fs.forEach(x=>L.push(`${K.f[x][0]}: ${K.f[x][1]==='chk'?(f.detail[x]?'확인함':'미확인'):f.detail[x]}`))}
+  const ds=laySummary(K.lay,K.f,f.detail||{});
+  if(ds.length){L.push(`[상세내역 - ${f.category}]`);L.push(...ds)}
   if(K.rows&&(f.people||[]).length){L.push(`[${K.rows.t}]`);f.people.forEach((p,i)=>L.push(`${i+1}. `+K.rows.cols.map(([ck,l,,,o])=>`${l} ${p[ck]??(o?o[0]:'')}`).join(' / ')))}
-  if(K.items&&(f.items||[]).length){L.push('[구입물품]');f.items.forEach((it,i)=>L.push(`${i+1}. `+Object.keys(GF).filter(c=>GF[c][1]==='calc'||it[c]).map(c=>`${GF[c][0]} ${GF[c][1]==='calc'?won(num(it.qty)*num(it.price)):GF[c][1]==='num'?won(it[c]):it[c]}`).join(' / ')))}
+  if(K.items&&(f.items||[]).length){L.push('[구입물품]');f.items.forEach((x,i)=>L.push(`${i+1}. `+laySummary(GLAY[gMode(f.category,x)],GF,x).join(' / ')))}
  }
  if(f.memo)L.push('[작성자 메모] '+f.memo);
  return L.join('\n');
@@ -595,6 +774,9 @@ document.addEventListener('click',async e=>{
  if(a==='paste')return pasteDlg();
  if(a==='config')return configDlg();
  if(a==='csv')return csv();
+ if(a==='docs'){e.preventDefault();return openDocs()}
+ if(a==='docTab')return openDocs(+b.dataset.i);
+ if(a==='docsClose')return closeDocs();
  if(a==='zipAll'){const R=rows().map((it,i)=>({it,folder:label(it,i)})).filter(x=>(x.it.files||[]).length);return zipItems(R,`증빙_${today()}.zip`)}
  if(!C)return;
  if(a==='close')return closeItem();
@@ -603,8 +785,10 @@ document.addEventListener('click',async e=>{
  const touch=()=>{C.dirty=C.dForm=true;keepDraft();reDetail()};
  if(a==='addRow'){C.form.people=[...(C.form.people||[]),{}];return touch()}
  if(a==='delRow'){const del=new Set([...document.querySelectorAll('.rchk:checked')].map(x=>+x.dataset.i));if(!del.size){toast('삭제할 행의 체크박스를 먼저 선택하세요.');return}C.form.people=C.form.people.filter((_,i)=>!del.has(i));return touch()}
- if(a==='addItem'){C.form.items=[...(C.form.items||[]),{gtype:'소모품',donate:'비대상',buyDate:C.card.useDate||''}];C.sel=C.form.items.length-1;return touch()}
+ if(a==='addItem'){const cat=catOf(),first=!(C.form.items||[]).length,c=C.card;
+  C.form.items=[...(C.form.items||[]),{gtype:EQUIP.includes(cat)||cat==='소프트웨어 활용비'?'기자재':'소모품',donate:'',qty:1,price:first?num(c.amount):'',vat:0,fee:0,buyDate:c.useDate||'',dlvDate:c.useDate||'',inspDate:c.useDate||'',inspector:c.pi||C.item.defPi||''}];C.sel=C.form.items.length-1;return touch()}
  if(a==='delItem'){if(!(await ask(`물품 ${C.sel+1}을(를) 목록에서 지울까요?`,'삭제')))return;C.form.items=C.form.items.filter((_,i)=>i!==C.sel);C.sel=Math.max(0,C.sel-1);return touch()}
+ if(a==='reuseItem'){const x=(C.form.items||[])[C.sel];if(!x)return;C.form.items=[...C.form.items,structuredClone(x)];C.sel=C.form.items.length-1;toast('선택한 물품을 복사했습니다. 다른 부분만 고치세요.');return touch()}
  if(a==='reset'){if(await ask('작성한 내용을 모두 지웁니다. (올린 증빙은 남습니다) 계속할까요?','초기화')){C.form=emptyForm();C.dirty=C.dForm=true;keepDraft();renderPopup()}return}
  if(a==='copy'){const t=copyText(C.item,C.form);try{await navigator.clipboard.writeText(t);toast('입력내용을 복사했습니다. 산단 시스템에 붙여 쓰세요.')}catch{await dialog(`<b>입력내용</b>\n아래 내용을 복사해 쓰세요.<textarea readonly style="margin-top:8px;min-height:240px">${esc(t)}</textarea>`,[['닫기']],1)}return}
  if(a==='dlFile'){const f=(C.item.files||[]).find(x=>x.id===b.dataset.id);if(!f)return;busy('받는 중…');try{saveBlob(await fetchFile(C.id,f),f.name)}catch(err){toast(err.message)}finally{busy()}return}
@@ -636,6 +820,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.matches('#list tbody tr[data-id]'))openItem(e.target.dataset.id);
  if(e.key==='Enter'&&e.target.id==='gcode')$('[data-act=gate]').click();
  if(e.key==='Enter'&&e.target.id==='apw')$('#dbt').lastChild.click();
+ if(e.key==='Escape'&&$('#docs').classList.contains('on')){closeDocs();return}
  if(e.key==='Escape'&&S.cur&&!$('#dlg').classList.contains('on'))closeItem();
 });
 function onField(e){
@@ -644,17 +829,32 @@ function onField(e){
  if(el.type==='radio'&&!el.checked)return;
  const p=el.dataset.f;setP(S.cur,p,v);S.cur.dirty=true;
  if(p.startsWith('card.'))S.cur.dCard=true;else{S.cur.dForm=true;keepDraft()}
- if(p==='form.category'&&e.type==='change')reDetail();
+ if(p==='form.category'){if(e.type==='change')reDetail();return}
  if(p==='form.refund'){const r=$('[data-f="form.refundAmt"]');r.disabled=!v;r.closest('.v').previousElementSibling.classList.toggle('r',!!v)}
- const m=p.match(/^form\.items\.(\d+)\.(\w+)$/);
- if(m&&e.type==='change'){const tr=$(`#items tbody tr[data-sel="${m[1]}"]`),x=S.cur.form.items[m[1]];
-  if(tr){const c=tr.children;c[1].textContent=x.gtype||'';c[2].textContent=x.name||'';c[3].textContent=x.spec||'';c[4].textContent=x.unit||'';c[5].textContent=won(x.qty);c[6].textContent=won(x.price);c[7].textContent=won(num(x.qty)*num(x.price))}}
- if(m&&(m[2]==='qty'||m[2]==='price')){const x=S.cur.form.items[m[1]];const g=$('#gamt');if(g)g.textContent=won(num(x.qty)*num(x.price));$('#gtot').textContent=won(S.cur.form.items.reduce((a,y)=>a+num(y.qty)*num(y.price),0))}
+ const md=p.match(/^form\.detail\.(\w+)$/),K=KINDS[CATS[catOf()]];
+ if(md&&e.type==='change'&&K?.f?.[md[1]]?.re)return reDetail();
+ const mi=p.match(/^form\.items\.(\d+)\.(\w+)$/);
+ if(mi){
+  if(GF[mi[2]]?.re){if(e.type!=='change')return;if(DONATE_MSG[v])dialog(DONATE_MSG[v],[['확인','ok']]);return reDetail()}
+  const g=$('#igrid');if(g)g.innerHTML=itemsGrid();
+ }
+ updCalc();
 }
 $('#ov').addEventListener('input',onField);$('#ov').addEventListener('change',onField);
 function readFilter(){S.filter={d1:$('#d1').value,d2:$('#d2').value,st:$('#fs').value,q:$('#q').value}}
 ['#d1','#d2','#fs'].forEach(s=>$(s).addEventListener('change',()=>{readFilter();renderList()}));
 $('#q').addEventListener('input',()=>{readFilter();renderList()});
+
+/* ---------- 매뉴얼·가이드북 ---------- */
+const DOCS=window.DOCS||[{t:'카드사용등록 매뉴얼',u:'docs/manual.pdf'},{t:'연구개발비 사용기준(이지가이드북)',u:'docs/guidebook.pdf'}];
+let docI=0;
+function openDocs(i){
+ if(i!=null)docI=i;const D=DOCS[docI];if(!D)return;
+ $('#dtabs').innerHTML=DOCS.map((x,j)=>`<button class="t${j===docI?' on':''}" data-act="docTab" data-i="${j}">${esc(x.t)}</button>`).join('')+`<a href="${esc(D.u)}" target="_blank" rel="noopener">새 창으로 열기</a><button class="t x" data-act="docsClose" aria-label="닫기">✕</button>`;
+ const fr=$('#dfr');if(fr.dataset.u!==D.u){fr.src=D.u;fr.dataset.u=D.u}
+ $('#docs').classList.add('on');document.body.classList.add('docs-on');
+}
+function closeDocs(){$('#docs').classList.remove('on');document.body.classList.remove('docs-on')}
 
 lists();load();
 }
