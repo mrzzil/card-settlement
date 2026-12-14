@@ -73,6 +73,8 @@ tfoot td{background:var(--head);font-weight:700}
 .box.wide{max-width:720px}
 .bd textarea{min-height:120px}
 .abar[hidden],.badge[hidden]{display:none}
+.tadm{margin-left:auto;color:#fff;opacity:.85;font-size:12px;white-space:nowrap;text-decoration:none;border:1px solid rgb(255 255 255/.45);border-radius:2px;padding:2px 8px}
+.tadm:hover{opacity:1;background:rgb(255 255 255/.12)}
 /* popup */
 #ov{position:fixed;inset:0;background:rgb(0 0 0/.35);display:none;z-index:20;overflow:auto;padding:14px}
 #ov.on{display:block}
@@ -161,7 +163,7 @@ tfoot td{background:var(--head);font-weight:700}
  <symbol id="i-clip" viewBox="0 0 16 16"><path d="M10.5 5L6 9.5a1.4 1.4 0 0 0 2 2L13 6.5a3 3 0 0 0-4.2-4.2L3.5 7.6a4.3 4.3 0 0 0 6 6L13 10" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 </svg>
 
-<header class="top"><h1 id="title">연구비 카드사용 정산</h1><small>정산 자료 제출용</small><span class="badge" id="badge" hidden>관리자</span></header>
+<header class="top"><h1 id="title">연구비 카드사용 정산</h1><small>정산 자료 제출용</small><span class="badge" id="badge" hidden>관리자</span><a href="#" class="tadm" data-act="admin">관리자 로그인</a></header>
 <div class="wrap">
  <nav class="lnb" aria-label="메뉴"><a class="on" href="#">카드사용관리</a></nav>
  <nav class="snb" aria-label="하위 메뉴"><a class="on" href="#">카드사용등록</a></nav>
@@ -199,7 +201,7 @@ tfoot td{background:var(--head);font-weight:700}
 <div id="dlg"><div class="box" id="dbox"><div class="bd" id="dmsg"></div><div class="bt" id="dbt"></div></div></div>
 <div id="gate"><div class="box"><div class="bd"><b>접속코드</b>
 관리자에게 받은 접속코드를 입력하세요.
-<input id="gcode" type="password" autocomplete="off" style="margin-top:8px"></div><div class="bt"><button class="btn" data-act="gate"><svg class="ic"><use href="#i-ok"/></svg>확인</button></div></div></div>
+<input id="gcode" type="password" autocomplete="off" style="margin-top:8px"></div><div class="bt"><button class="btn" data-act="gateAdmin">관리자 로그인</button><button class="btn" data-act="gate"><svg class="ic"><use href="#i-ok"/></svg>확인</button></div></div></div>
 <div id="busy"><div id="busymsg">처리 중…</div></div>
 <div id="toast" role="status"></div>
 
@@ -307,7 +309,7 @@ function renderList(msg){
 }
 function renderRole(){
  $('#abar').hidden=!S.isAdmin;$('#badge').hidden=!S.isAdmin;
- $('#alink').textContent=S.isAdmin?'관리자 로그아웃':'관리자';
+ document.querySelectorAll('[data-act=admin]').forEach(a=>a.textContent=S.isAdmin?'관리자 로그아웃':'관리자 로그인');
  if(S.isAdmin){$('#lsheet').href=S.cfg.sheet||'#';$('#lfolder').href=S.cfg.folder||'#'}
 }
 async function load(){
@@ -541,7 +543,7 @@ function csv(){
 /* ---------- admin dialogs ---------- */
 async function adminLogin(){
  if(S.isAdmin){S.admin='';S.isAdmin=false;store.set('cardAdmin','');toast('관리자에서 로그아웃했습니다.');return load()}
- const i=await dialog(`<b>관리자 로그인</b>\n구글 시트 ‘설정’ 탭의 관리자 비밀번호를 입력하세요.<input id="apw" type="password" autocomplete="current-password" style="margin-top:8px">`,[['취소'],['로그인','ok']]);
+ const i=await dialog(`<b>관리자 로그인</b>\n구글 시트 ‘설정’ 탭에 적은 관리자 비밀번호를 입력하세요.<input id="apw" type="password" autocomplete="current-password" style="margin-top:8px">`,[['취소'],['로그인','ok']]);
  if(i!==1)return;const pw=$('#apw').value.trim();if(!pw)return;
  S.admin=pw;busy('확인 중…');
  try{await load();if(S.isAdmin){store.set('cardAdmin',pw);toast('관리자로 들어왔습니다.')}}finally{busy()}
@@ -588,6 +590,7 @@ document.addEventListener('click',async e=>{
  if(a==='reload')return load();
  if(a==='gate'){S.code=$('#gcode').value.trim();store.set('cardCode',S.code);$('#gate').classList.remove('on');return load()}
  if(a==='admin'){e.preventDefault();return adminLogin()}
+ if(a==='gateAdmin'){$('#gate').classList.remove('on');await adminLogin();if(!S.isAdmin)showGate();return}
  if(a==='new')return openItem();
  if(a==='paste')return pasteDlg();
  if(a==='config')return configDlg();
